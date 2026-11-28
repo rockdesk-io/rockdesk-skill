@@ -46,7 +46,7 @@ Demo: [One Claude Code drives 3 machines](https://youtu.be/4_S1uFXQCEE) · [Clau
 | Approach | No Public IP / No Open Router Ports | One Agent → N Machines | Shell + 1-RTT Folder Mount | Cross-OS GUI + Human Takeover | Port / Serial / USB |
 |---|---|---|---|---|---|
 | **RockDesk (AI-native remote control)** | 9-digit P2P ID + encrypted relay | Yes (Win/Mac/Linux/ARM/Android) | Real exit codes + `spawn` + 1-RTT FUSE mount | Screenshots, click/type/key + full desktop | Built-in TCP, serial & USB |
-| **SSH + VPN / SSHFS** | Requires VPN + sshd + key setup | Manual jump hosts / config | Shell + slow SSHFS over high latency | No built-in GUI desktop | Requires separate socat / USB-IP |
+| **SSH + Tailscale / SSHFS** | Requires VPN + sshd + key setup | Manual jump hosts / config | Shell + slow SSHFS over high latency | No built-in GUI desktop | Requires separate socat / USB-IP |
 | **Local-only Computer Use MCP** | Local machine only | Single host only | Usually GUI-only or shell-only | Local screen only | No |
 | **Traditional Remote Desktop + MCP wrapper** | Built-in relay | Mostly single GUI session | Often lacks real exit codes or FUSE mount | GUI-first | Rarely |
 
