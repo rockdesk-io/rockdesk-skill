@@ -1,13 +1,15 @@
-# RockDesk skill and MCP server for Claude Code, Codex, Gemini CLI, DeepSeek Harness and other agents
+# RockDesk — AI-Native Remote Control (Skill & MCP Server for AI Agents)
 
-Let Claude Code, Codex or any MCP client control another computer: run shell commands, read and write files, mount its folders, take screenshots, move the mouse and type, on Windows, macOS, Linux or Android. Connect by a 9-digit RockDesk ID; neither machine needs a public IP or an open port on the router. Install the RockDesk app on both computers first ([download](https://rockdesk.io/#download)).
+> **One agent controls all your machines.** [RockDesk](https://rockdesk.io) is **AI-native remote control** built for AI agents — and the remote desktop for people is just as clean and crisp.
 
-**中文：** 让 Claude Code、Codex、DeepSeek、Trae 等 AI agent 控制另一台电脑：跑命令、读写文件、挂目录、截屏、动鼠标、打字，Windows / macOS / Linux / 安卓都行。按 9 位 RockDesk ID 连，两台都不需要公网 IP、不用在路由器上开端口；两台都先装好 RockDesk（[下载](https://rockdesk.cn/#download)）。MCP 服务器也发在 npm 和 PyPI（`npx -y rockdesk-mcp` / `uvx rockdesk-mcp`），详见下方「中文」。 完整中文说明：[README.zh.md](README.zh.md)。
+Let Claude Code, Codex, Gemini CLI, DeepSeek Harness, Qwen Code, Doubao, WorkBuddy, or any MCP client control another computer: run shell commands with real exit codes, start detached long jobs, read and write files, mount remote folders (1-RTT FUSE), take screenshots, move the mouse and type, and forward TCP ports, serial ports, and USB devices on **Windows, macOS, Linux (x86_64/arm64, including headless servers), and Android**. Connect by a 9-digit RockDesk ID — **no public IP, no router ports to open, and no server to set up**; port forwarding and VPN are built in. Install the RockDesk app on both computers first ([download](https://rockdesk.io/#download)).
 
-[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/rockdesk-io/rockdesk-skill) [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.rockdesk%2Frockdesk-2563eb)](https://rockdesk.io/ai-agents.html) [![Open VSX](https://img.shields.io/badge/Open%20VSX-rockdesk.rockdesk-0f766e)](https://open-vsx.org/extension/rockdesk/rockdesk) [![Homebrew Cask](https://img.shields.io/badge/Homebrew-rockdesk--io%2Ftap-d97706)](https://github.com/rockdesk-io/homebrew-tap)
+**中文：** **RockDesk（磐石远控）是为 AI agent 而生的远程控制（AI-native remote control）——一个 agent，掌控你所有电脑。** 让 Claude Code、Codex、Gemini CLI、DeepSeek Harness、豆包电脑版、WorkBuddy、千问（Qwen Code）、Trae 按 9 位 RockDesk ID 操作另一台电脑：跑命令、后台长任务、读写文件、1-RTT 挂目录、截屏、动鼠标、打字、端口与串口/USB 转发，Windows / macOS / Linux（含无头服务器）/ 安卓都行。两台都不需要公网 IP、不用在路由器上开端口、不用自己搭服务器；两台都先装好 RockDesk（[下载](https://rockdesk.cn/#download)）。MCP 服务器也发在 npm 和 PyPI（`npx -y rockdesk-mcp` / `uvx rockdesk-mcp`），完整中文说明：[README.zh.md](README.zh.md)。
 
-```
-npx -y rockdesk-mcp                          # MCP server (stdio) for any MCP client
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/rockdesk-io-ai-agents-html) [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.rockdesk%2Frockdesk-2563eb)](https://rockdesk.io/ai-agents.html) [![VS Code Marketplace](https://img.shields.io/badge/VS%20Code-rockdesk.rockdesk-007acc)](https://marketplace.visualstudio.com/items?itemName=rockdesk.rockdesk) [![Open VSX](https://img.shields.io/badge/Open%20VSX-rockdesk.rockdesk-0f766e)](https://open-vsx.org/extension/rockdesk/rockdesk) [![Homebrew Cask](https://img.shields.io/badge/Homebrew-rockdesk--io%2Ftap-d97706)](https://github.com/rockdesk-io/homebrew-tap)
+
+```bash
+npx -y rockdesk-mcp                          # 18-tool stdio MCP server for any MCP client
 npx skills add rockdesk-io/rockdesk-skill    # or install it as an agent skill
 ```
 
@@ -25,7 +27,7 @@ Let your AI agent work on your **other** computers.
 
 This repository holds the skill that teaches agents to use it, and the source of the **rockdesk-mcp** MCP server (Node.js in [`mcp/npm`](mcp/npm), Python in [`mcp/pypi`](mcp/pypi)), published on npm and PyPI and listed as `io.rockdesk/rockdesk` in the official MCP Registry. See [MCP server](#mcp-server).
 
-Demo: [Claude Code drives a Windows PC](https://youtu.be/VIFOqMNGUW8) · [Claude Code drives a Mac](https://youtu.be/uddhlpvHFV0)
+Demo: [One Claude Code drives 3 machines](https://youtu.be/4_S1uFXQCEE) · [Claude Code drives a Windows PC](https://youtu.be/VIFOqMNGUW8) · [Claude Code drives a Mac](https://youtu.be/uddhlpvHFV0)
 
 ## Quickstart by AI Agent / Client
 
@@ -35,8 +37,20 @@ Demo: [Claude Code drives a Windows PC](https://youtu.be/VIFOqMNGUW8) · [Claude
 | **OpenAI Codex CLI** | `codex mcp add rockdesk -- rds mcp` or `codex plugin marketplace add rockdesk-io/rockdesk-skill` |
 | **Gemini CLI** | `gemini extensions install https://github.com/rockdesk-io/rockdesk-skill` |
 | **DeepSeek Harness (`dsh`)** | `dsh plugin --profile <profile> add github:rockdesk-io/rockdesk-skill` |
-| **TRAE / Cursor / Windsurf / Qwen** | `npx skills add rockdesk-io/rockdesk-skill` or stdio MCP `{"command": "rds", "args": ["mcp"]}` |
-| **WorkBuddy** | Search **RockDesk** in WorkBuddy Open Platform or install via `npx skills add rockdesk-io/rockdesk-skill` |
+| **Qwen Code (千问)** | `qwen mcp add rockdesk -- rds mcp` (writes to `~/.qwen/settings.json`) or `npx skills add rockdesk-io/rockdesk-skill` |
+| **Doubao Desktop (豆包电脑版)** | Tell Doubao: `安装下 rockdesk.cn/rockdesk-cli.md 这个 skill` |
+| **WorkBuddy / TRAE / Cursor / Windsurf** | `npx skills add rockdesk-io/rockdesk-skill` or stdio MCP `{"command": "npx", "args": ["-y", "rockdesk-mcp"]}` |
+
+## How RockDesk Compares for AI Remote Control
+
+| Approach | No Public IP / No Open Router Ports | One Agent → N Machines | Shell + 1-RTT Folder Mount | Cross-OS GUI + Human Takeover | Port / Serial / USB |
+|---|---|---|---|---|---|
+| **RockDesk (AI-native remote control)** | 9-digit P2P ID + encrypted relay | Yes (Win/Mac/Linux/ARM/Android) | Real exit codes + `spawn` + 1-RTT FUSE mount | Screenshots, click/type/key + full desktop | Built-in TCP, serial & USB |
+| **SSH + VPN / SSHFS** | Requires VPN + sshd + key setup | Manual jump hosts / config | Shell + slow SSHFS over high latency | No built-in GUI desktop | Requires separate socat / USB-IP |
+| **Local-only Computer Use MCP** | Local machine only | Single host only | Usually GUI-only or shell-only | Local screen only | No |
+| **Traditional Remote Desktop + MCP wrapper** | Built-in relay | Mostly single GUI session | Often lacks real exit codes or FUSE mount | GUI-first | Rarely |
+
+Full comparison: [rockdesk.io/ai-remote-control-compared.html](https://rockdesk.io/ai-remote-control-compared.html) · [Qwen Code guide](https://rockdesk.io/qwen-remote-control.html)
 
 ## Guides & Benchmarks
 

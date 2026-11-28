@@ -1,29 +1,33 @@
-# RockDesk（磐石远控）远程控制电脑插件：让 DeepSeek Harness、Claude Code、Codex、Gemini CLI 按 ID 操作另一台电脑
+# RockDesk（磐石远控）— 为 AI agent 而生的远程控制（AI-native remote control）
 
 [English](README.md)
 
-RockDesk 给每台电脑一个 9 位 ID，按 ID 点对点连接（打不通时自动走中继，内容端到端加密）。装上这个 skill / 插件 / MCP 服务器后，你本机的 AI 就能按 ID 在另一台电脑上：
+> **一个 agent，掌控你所有电脑。** RockDesk 是为 AI agent 而生的远程控制（AI-native remote control），给人用的远程桌面也干净利落。
+
+RockDesk 给每台电脑一个 9 位 ID，按 ID 点对点连接（打不通时自动走中继，内容端到端加密）。装上这个 skill / 插件 / MCP 服务器后，你本机的 Claude Code、Codex、Gemini CLI、DeepSeek Harness、豆包电脑版、WorkBuddy、千问（Qwen Code）就能按 ID 在另一台电脑上：
 
 - 跑命令，拿到真实退出码；或者起一个比这次调用活得长的后台任务
-- 传文件、同步目录，或者把远程目录挂成本地文件夹
+- 传文件、同步目录，或者把远程目录挂成本地文件夹（60 ms 延迟下比 SSHFS 写小文件快 4.8 倍、读快 2.9 倍、stat 快约 35 倍）
 - 截屏给 AI 看，再点鼠标、打字、按快捷键
 - 读写剪贴板、翻剪贴板历史
 - 转发 TCP 端口、串口、USB 设备，或者开内网穿透进入对方的局域网
 
 两台电脑都不需要公网 IP，不用在路由器上开端口，不用自己搭服务器，也不用装 SSH；端口转发、内网穿透都自带。
 
-**先在两台电脑上都装好 RockDesk**（下载：[rockdesk.cn](https://rockdesk.cn/#download)）：Windows、macOS（Apple 芯片和 Intel）、Linux（x86_64 和 arm64，也支持没有桌面的服务器）、安卓。这个仓库里的 skill 只是教 AI 怎么用命令，真正干活的是 RockDesk。
+**先在两台电脑上都装好 RockDesk**（下载：[rockdesk.cn](https://rockdesk.cn/#download)）：Windows、macOS（Apple 芯片和 Intel）、Linux（x86_64 和 arm64，也支持没有桌面的服务器）、安卓（iPhone / iPad 可作遥控端）。这个仓库里的 skill 只是教 AI 怎么用命令，真正干活的是 RockDesk。
 
-## 各 AI 工具怎么接入
+## 7 大 AI 工具怎么接入
 
 | AI 工具 | 接入命令 |
 |---|---|
-| DeepSeek Harness（dsh） | `dsh plugin --profile <你的 profile> add github:rockdesk-io/rockdesk-skill`（npm 包名 `dsh-plugin-rockdesk`） |
-| Claude Code | `claude mcp add -s user rockdesk -- rds mcp`，或 `/plugin install rockdesk --marketplace rockdesk-io/rockdesk-skill` |
-| Codex | `codex mcp add rockdesk -- rds mcp`，或 `codex plugin marketplace add rockdesk-io/rockdesk-skill` |
-| Gemini CLI | `gemini extensions install https://github.com/rockdesk-io/rockdesk-skill` |
-| Trae、Cursor、Windsurf、千问、WorkBuddy 等 | `npx skills add rockdesk-io/rockdesk-skill`，或标准 stdio MCP：`{"command": "rds", "args": ["mcp"]}` |
-| 只要 MCP 服务器 | `npx -y rockdesk-mcp`（npm）或 `uvx rockdesk-mcp`（PyPI），它们会调用本机装好的 RockDesk |
+| **DeepSeek Harness（dsh）** | `dsh plugin --profile <你的 profile> add github:rockdesk-io/rockdesk-skill`（npm 包名 `dsh-plugin-rockdesk`） |
+| **Claude Code** | `claude mcp add -s user rockdesk -- rds mcp`，或 `/plugin install rockdesk --marketplace rockdesk-io/rockdesk-skill` |
+| **Codex** | `codex mcp add rockdesk -- rds mcp`，或 `codex plugin marketplace add rockdesk-io/rockdesk-skill` |
+| **Gemini CLI** | `gemini extensions install https://github.com/rockdesk-io/rockdesk-skill` |
+| **千问（Qwen Code）** | `qwen mcp add rockdesk -- rds mcp`（自动写入 `~/.qwen/settings.json`）或 `npx skills add rockdesk-io/rockdesk-skill` |
+| **豆包电脑版（豆包工作）** | 在对话框里说：`安装下 rockdesk.cn/rockdesk-cli.md 这个 skill` |
+| **WorkBuddy / Trae / Cursor / Windsurf** | 对话框加载 `rockdesk.cn/rockdesk-cli.md`、`npx skills add rockdesk-io/rockdesk-skill` 或标准 stdio MCP `{"command": "npx", "args": ["-y", "rockdesk-mcp"]}` |
+| **只要 MCP 服务器** | `npx -y rockdesk-mcp`（npm）或 `uvx rockdesk-mcp`（PyPI），它们会调用本机装好的 RockDesk |
 
 Cursor、Claude Desktop、Trae、Windsurf 等用 JSON 配置 MCP 的客户端，填下面这段就行，macOS、Windows、Linux 通用：`rockdesk-mcp` 会自己找到本机装好的 RockDesk。需要装 Node.js；装了 uv 的也可以用 `uvx rockdesk-mcp`。本机还没装 RockDesk 的话，它会先提供一个 `install_rockdesk` 工具：AI 先问你，你同意后它下载官方安装包装好，再换成 RockDesk 的工具。
 
