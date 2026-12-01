@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rockdesk-mcp"
-version = "1.0.21"
-description = "MCP server for AI agents to control your other computers by a 9-digit RockDesk ID: shell, files, screenshots, mouse and keyboard. Works with Claude Code, Codex, Gemini CLI, DeepSeek Harness, Cursor and Trae. If RockDesk is not installed yet, it offers to install it. 让 AI 按 ID 远程控制另一台电脑。"
+version = "1.0.22"
+description = "Remote desktop MCP server for AI agents: let Claude Code, Codex, Gemini CLI, Cursor or DeepSeek Harness control another computer by its 9-digit RockDesk ID — shell, files, screenshots, mouse and keyboard, port forwarding. No public IP or open ports. If RockDesk is not installed yet, it offers to install it. 远程桌面 MCP：让 AI 按 ID 远程控制另一台电脑。"
 readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}
 authors = [{name = "RockDesk", email = "dev@rockdesk.io"}]
-keywords = ["mcp", "mcp-server", "model-context-protocol", "remote-desktop", "remote-control", "remote-access", "ai-agent", "computer-use", "claude-code", "codex", "deepseek", "rockdesk", "远程控制", "远程桌面"]
+keywords = ["mcp", "mcp-server", "model-context-protocol", "remote-desktop", "remote-control", "remote-access", "remote-desktop-mcp", "ai-agent", "ai-agents", "computer-use", "claude-code", "codex", "gemini-cli", "cursor", "deepseek", "rockdesk", "远程控制", "远程桌面"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Operating System :: OS Independent",

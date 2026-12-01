@@ -25,7 +25,7 @@ import threading
 import time
 import urllib.request
 
-__version__ = "1.0.21"
+__version__ = "1.0.22"
 
 _WIN = sys.platform.startswith("win")
 _MAC = sys.platform == "darwin"

@@ -1,7 +1,7 @@
 {
   "name": "rockdesk-mcp",
-  "version": "1.0.21",
-  "description": "MCP server for AI agents to control your other computers by a 9-digit RockDesk ID: shell, files, screenshots, mouse and keyboard on Windows, macOS, Linux and Android. Works with Claude Code, Codex, Gemini CLI, DeepSeek Harness, Cursor and Trae. Peer to peer, no public IP or port forwarding. If RockDesk is not installed yet, it offers to install it. 让 AI 按 ID 远程控制另一台电脑。",
+  "version": "1.0.22",
+  "description": "Remote desktop MCP server for AI agents: let Claude Code, Codex, Gemini CLI, Cursor or DeepSeek Harness control another computer by its 9-digit RockDesk ID — shell, files, screenshots, mouse and keyboard, port forwarding on Windows, macOS, Linux and Android. No public IP or open ports. If RockDesk is not installed yet, it offers to install it. 远程桌面 MCP：让 AI 按 ID 远程控制另一台电脑。",
   "bin": {
     "rockdesk-mcp": "bin/rockdesk-mcp.js"
   },
@@ -18,6 +18,8 @@
     "remote-desktop",
     "remote-control",
     "remote-access",
+    "ai-agents",
+    "remote-desktop-mcp",
     "ai-agent",
     "computer-use",
     "claude-code",
