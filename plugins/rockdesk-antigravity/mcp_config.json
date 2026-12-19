@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "rockdesk": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "rockdesk-mcp@1.0.28"
+      ]
+    }
+  }
+}

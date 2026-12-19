@@ -1,0 +1,33 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "rockdesk",
+  "displayName": "RockDesk",
+  "version": "1.0.28",
+  "description": "AI-native remote control: your agent runs commands, moves files, mounts folders and clicks through apps on your other computers, just like on a local one.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Reboot Linux server 123456789, wait until it is back online, then check that every service started",
+    "Mount ~/project from 123456789 here, fix the failing test, then rerun it on that machine",
+    "Build the iOS app on Mac 987654321, run it in the Simulator, tap through every screen and report any crash"
+  ],
+  "author": {
+    "name": "RockDesk",
+    "url": "https://rockdesk.io"
+  },
+  "homepage": "https://rockdesk.io/ai-agents.html",
+  "repository": "https://github.com/rockdesk-io/rockdesk-skill",
+  "license": "MIT",
+  "keywords": [
+    "rockdesk",
+    "remote desktop",
+    "remote control",
+    "remote shell",
+    "remote access",
+    "remote computer",
+    "computer use",
+    "ssh",
+    "mount",
+    "port forwarding",
+    "mcp"
+  ]
+}
