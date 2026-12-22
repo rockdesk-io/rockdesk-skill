@@ -2,6 +2,10 @@
 
 **rockdesk-mcp** is the remote desktop MCP server of **RockDesk（磐石远控）**: Claude Code, Codex, Gemini CLI, Cursor, DeepSeek Harness and other AI agents control another computer by its 9-digit ID. English below.
 
+**One agent, all your computers.** Assign tasks to several remote computers in one sentence: "Run the tests on 123456789, build the installer on 987654321, and tell me when both are done."
+
+**一个 agent，指挥你所有的电脑。** 一句话就能把任务派到几台远程电脑上同时干：「在 123456789 上跑测试，在 987654321 上编译安装包，都好了告诉我。」
+
 ## 中文
 
 装好以后，Claude Code、Codex、Gemini CLI、DeepSeek Harness、Cursor、Trae 等 AI 工具就能按 9 位 ID **控制远程电脑**：跑命令（带真实退出码）、传文件、截屏、点鼠标、打字、读写剪贴板、转发端口。两台电脑点对点连接，都不需要公网 IP，不用开端口，内容端到端加密；打不通直连时自动经中继。
